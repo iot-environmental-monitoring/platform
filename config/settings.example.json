@@ -1,22 +1,19 @@
 {
+  "group_id": "groupXX",
+  "building": "DEI",
   "mqtt": {
-    "broker_ip": "10.6.1.10",
+    "broker": "10.6.1.10",
     "port": 1883,
-    "keepalive": 60,
-    "topic_prefix": "grupoX"
+    "keepalive": 60
+  },
+  "influxdb": {
+    "url": "https://eu-central-1-1.aws.cloud2.influxdata.com",
+    "token": "O_TEU_TOKEN_AQUI",
+    "org": "A_TUA_ORG_AQUI",
+    "bucket": "O_TEU_BUCKET_AQUI"
   },
   "simulation": {
     "interval_seconds": 5,
-    "rooms": [
-      "classroomA",
-      "classroomB",
-      "lab1"
-    ]
-  },
-  "influxdb": {
-    "url": "https://us-east-1-1.aws.cloud2.influxdata.com",
-    "token": "YOUR_INFLUXDB_TOKEN_HERE",
-    "org": "YOUR_ORGANIZATION_HERE",
-    "bucket": "iot_monitoring"
+    "rooms": ["classroomA", "classroomB", "lab1"]
   }
 }
