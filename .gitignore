@@ -19,3 +19,5 @@ ENV/
 
 # Local configurations with sensitive credentials
 config/settings.json
+
+analysis_output/
