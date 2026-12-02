@@ -6,7 +6,7 @@
 #       python test_injector.py limpeza  -> T2: payloads inválidos (ver consola do gateway)
 #       python test_injector.py anomalia -> T3: fronteiras de is_anomaly (ver InfluxDB)
 #       python test_injector.py custo [minutos] -> T5: mantém T=26 °C (cool) durante N min (default 3);
-
+#       python test_injector.py alerta [minutos] -> força T > 25,5 °C e CO2 > 950 ppm durante N min (default 2) para disparar alertas no Grafana.
 import json, sys, time
 import paho.mqtt.client as mqtt
 from influx_client import load_settings
@@ -83,4 +83,11 @@ elif mode == "custo":
         send(temperature_c=26.0, wait=5.0)
     send(temperature_c=22.0, wait=2.0)   # desliga o HVAC
     print(f"Fim. Custo esperado = {mins * 0.01:.4f} EUR (0,01 EUR/min); conferir cost_eur no Grafana/InfluxDB.")
+elif mode == "alerta":
+    mins = float(sys.argv[2]) if len(sys.argv) > 2 else 2.0
+    fim = time.time() + mins * 60
+    print(f"A injetar T=28,0 °C e CO2=1200 ppm em 'teste' durante {mins} min...")
+    while time.time() < fim:
+        send(temperature_c=28.0, co2_ppm=1200.0, wait=5.0)
+    print("Fim. Conferir estado Firing.")
 cli.loop_stop(); cli.disconnect()
